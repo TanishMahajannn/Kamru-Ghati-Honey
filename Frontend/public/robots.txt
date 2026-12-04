@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# NOTE: replace with the final production domain before launch
+Sitemap: https://www.kamrughatihoney.example/sitemap.xml

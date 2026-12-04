@@ -1,0 +1,81 @@
+{
+  "project_name": "Kamru Ghati Honey",
+  "archetype": "ORGANIC & LUXURY EDITORIAL (High-Altitude Artisanal Food Brand)",
+  "context": "e-commerce catalogue / premium food brand marketing site (hybrid)",
+  "established": "2020, Mandi, Himachal Pradesh, India",
+  "primary_conversion_channel": "WhatsApp Direct Ordering & Wholesale Inquiries",
+  "supported_languages": ["en", "hi"],
+  "design_direction": "Award-worthy (Awwwards-level) editorial minimalism combining high-altitude Himalayan natural heritage with tactile luxury, kinetic typography, and frictionless WhatsApp commerce.",
+  "colors": {
+    "background_primary": "#FDFBF7",
+    "background_secondary": "#F5EFE6",
+    "background_card": "#FFFFFF",
+    "background_dark_accent": "#1B3B2B",
+    "text_primary": "#1A1A1A",
+    "text_secondary": "#4A3225",
+    "text_muted": "#7A685D",
+    "honey_gold": "#D98E04",
+    "honey_gold_hover": "#B77502",
+    "forest_green": "#254D38",
+    "forest_green_light": "#E8F0EC",
+    "earth_brown": "#573A2B",
+    "border_subtle": "#E6DEC6",
+    "border_focus": "#D98E04"
+  },
+  "typography": {
+    "english_heading_font": "Playfair Display, serif",
+    "english_subheading_font": "Outfit, sans-serif",
+    "english_body_font": "Plus Jakarta Sans, sans-serif",
+    "hindi_font": "'Noto Serif Devanagari', 'Rozha One', serif",
+    "heading_h1": "text-4xl sm:text-5xl lg:text-6xl font-serif tracking-tight leading-[1.1]",
+    "heading_h2": "text-2xl sm:text-3xl lg:text-4xl font-serif tracking-tight text-forest_green",
+    "heading_h3": "text-xl sm:text-2xl font-serif text-earth_brown",
+    "body_regular": "text-base font-sans text-text_primary leading-relaxed",
+    "overline_label": "text-xs uppercase tracking-[0.25em] font-bold text-honey_gold"
+  },
+  "layout_and_spacing": {
+    "container_max_width": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "section_spacing": "py-16 md:py-24 lg:py-32",
+    "bento_grid_mode": "Tetris Grid (Asymmetric, 12-column with Breathing Room)",
+    "card_padding": "p-6 sm:p-8"
+  },
+  "key_features_and_components": {
+    "hero_section": "Kinetic entrance with line-by-line text reveal animation, subtle floating honey jar parallax, Himalayan background backdrop, and direct CTA buttons ('Explore Catalog' & 'Quick WhatsApp Order')",
+    "language_switcher": "Header-embedded smooth English (EN) / Hindi (HI) toggle button, seamlessly translating content dynamically across all pages",
+    "product_catalog_grid": "Bento-style layout supporting 4 key varieties (Multi Flora, Lahul Spiti, Ajwain, Jamun Honey) with filter tags, origin badges, and 'Price on Enquiry' indicators",
+    "product_detail_page": "Interactive size selector (250g / 500g / 1kg) + quantity stepper + instant pre-filled WhatsApp order generator",
+    "wholesale_enquiry": "Modal drawer & dedicated page for retailers/distributors with structured bulk form",
+    "sticky_whatsapp_cta": "Floating corner widget with glowing online badge, rapid message generator, and mobile optimization",
+    "editorial_marquee": "Slow kinetic ribbon highlighting authentic provenance parameters: 'Est. 2020 Mandi • 100% Raw Himalayan Honey • Unfiltered Pure Nectar • Direct Beekeeper Craft'",
+    "faq_accordion": "Clean, cardless accordion for common buyer questions (purity, crystallization, wholesale MOQ, delivery)"
+  },
+  "image_urls": {
+    "hero_honey_jar": "https://images.unsplash.com/photo-1671548185843-3f50c6c1060b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njd8MHwxfHNlYXJjaHwxfHxyYXclMjBob25leSUyMGphciUyMHdvb2RlbiUyMGRpcHBlciUyMGdvbGRlbiUyMGxpcXVpZCUyMHN0dWRpb3xlbnwwfHx8fDE3OTMyMDQ4NzZ8MA&ixlib=rb-4.1.0&q=85",
+    "honeycomb_dripping": "https://images.unsplash.com/photo-1773957949275-da0b3c04647e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njd8MHwxfHNlYXJjaHwyfHxyYXclMjBob25leSUyMGphciUyMHdvb2RlbiUyMGRpcHBlciUyMGdvbGRlbiUyMGxpcXVpZCUyMHN0dWRpb3xlbnwwfHx8fDE3OTMyMDQ4NzZ8MA&ixlib=rb-4.1.0&q=85",
+    "multi_flora_honey": "https://images.unsplash.com/photo-1555175322-be2f60a0eedd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2OTV8MHwxfHNlYXJjaHwzfHxsdXh1cnklMjBob25leSUyMGphciUyMGFlc3RoZXRpYyUyMGdvbGRlbiUyMGhvbmV5JTIwc3R1ZGlvJTIwcGhvdG9ncmFwaHl8ZW58MHx8fHllbGxvd3wxNzkzMjA0ODY5fDA&ixlib=rb-4.1.0&q=85",
+    "lahul_spiti_honey": "https://images.unsplash.com/photo-1562597249-aef6464689a0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w8NjAzMjV8MHwxfHNlYXJjaHwxfHxoaW1hbGF5YW4lMjBtb3VudGFpbnMlMjBuYXR1cmUlMjBmbG9yYWwlMjB3aWxkJTIwbGFuZHNjYXBlJTIwYmxvb218ZW58MHx8fHwxNzkzMjA0ODc2fDA&ixlib=rb-4.1.0&q=85",
+    "ajwain_herbal_honey": "https://images.unsplash.com/photo-1528697070265-780e0cda625f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2OTV8MHwxfHNlYXJjaHwyfHxsdXh1cnklMjBob25leSUyMGphciUyMGFlc3RoZXRpYyUyMGdvbGRlbiUyMGhvbmV5JTIwc3R1ZGlvJTIwcGhvdG9ncmFwaHl8ZW58MHx8fHllbGxvd3wxNzkzMjA0ODY5fDA&ixlib=rb-4.1.0&q=85",
+    "jamun_dark_honey": "https://images.unsplash.com/photo-1773957949199-bc3aa74850ea?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njd8MHwxfHNlYXJjaHwzfHxyYXclMjBob25leSUyMGphciUyMHdvb2RlbiUyMGRpcHBlciUyMGdvbGRlbiUyMGxpcXVpZCUyMHN0dWRpb3xlbnwwfHx8fDE3OTMyMDQ4NzZ8MA&ixlib=rb-4.1.0&q=85",
+    "himalayan_landscape": "https://images.unsplash.com/photo-1723871493526-79bfa8d9402e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHwyfHxoaW1hbGF5YW4lMjBtb3VudGFpbnMlMjBuYXR1cmUlMjBmbG9yYWwlMjB3aWxkJTIwbGFuZHNjYXBlJTIwYmxvb218ZW58MHx8fHwxNzkzMjA0ODc2fDA&ixlib=rb-4.1.0&q=85",
+    "beekeeping_rhododendron": "https://images.unsplash.com/photo-1775239555862-8780dc4aad33?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHwzfHxoaW1hbGF5YW4lMjBtb3VudGFpbnMlMjBuYXR1cmUlMjBmbG9yYWwlMjB3aWxkJTIwbGFuZHNjYXBlJTIwYmxvb218ZW58MHx8fHwxNzkzMjA0ODc2fDA&ixlib=rb-4.1.0&q=85"
+  },
+  "testing_requirements": {
+    "rule": "All interactive elements, buttons, language switchers, form inputs, size selectors, and modal triggers must have strict kebab-case data-testid attributes.",
+    "examples": [
+      "data-testid=\"language-switcher-button\"",
+      "data-testid=\"hero-whatsapp-cta\"",
+      "data-testid=\"product-card-multi-flora\"",
+      "data-testid=\"size-selector-500g\"",
+      "data-testid=\"wholesale-inquiry-form-submit\"",
+      "data-testid=\"sticky-whatsapp-fab\""
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Follow the warm cream (#FDFBF7) and deep forest green (#254D38) luxury editorial design aesthetic strictly.",
+    "Implement bilingual support for English and Hindi using React state/context with Devanagari typography.",
+    "All prices should display 'Price on enquiry' with a direct WhatsApp action pre-filling the product name and selected size.",
+    "Ensure Lenis smooth scroll and Framer Motion reveals enhance the high-end feel.",
+    "Maintain high contrast ratios for text accessibility over light backgrounds."
+  ]
+},
+overwrite:true,path:

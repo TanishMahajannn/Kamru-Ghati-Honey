@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- NOTE: replace the placeholder domain with the final production domain before launch -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.kamrughatihoney.example/en</loc></url>
+  <url><loc>https://www.kamrughatihoney.example/hi</loc></url>
+  <url><loc>https://www.kamrughatihoney.example/en/products</loc></url>
+  <url><loc>https://www.kamrughatihoney.example/hi/products</loc></url>
+  <url><loc>https://www.kamrughatihoney.example/en/about</loc></url>
+  <url><loc>https://www.kamrughatihoney.example/en/wholesale</loc></url>
+  <url><loc>https://www.kamrughatihoney.example/en/contact</loc></url>
+</urlset>
