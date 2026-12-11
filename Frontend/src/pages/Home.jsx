@@ -108,7 +108,7 @@ function Hero() {
                     <div className="absolute -bottom-5 -left-5 rounded-2xl border border-line bg-white/90 px-5 py-3 shadow-lg backdrop-blur">
                         <p className="font-serif text-2xl font-bold text-forest">2020</p>
                         <p className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-clay">
-                            Mandi · H.P.
+                            Choti Kashi, Mandi · H.P.
                         </p>
                     </div>
                 </motion.div>

@@ -19,8 +19,8 @@ function DocumentTitle() {
         if (!rest) {
             document.title =
                 locale === "hi"
-                    ? "कामरू घाटी हनी — हिमालयी शहद, मंडी (हि.प्र.) · स्थापना 2020"
-                    : "Kamru Ghati Honey — Himalayan Honey, Mandi (H.P.) · Est. 2020";
+                    ? "कामरू घाटी हनी — हिमालयी शहद, छोटी काशी, मंडी (हि.प्र.) · स्थापना 2020"
+                    : "Kamru Ghati Honey — Himalayan Honey, Choti Kashi, Mandi (H.P.) · Est. 2020";
             return;
         }
         if (rest === "/products") pageTitle = t.productsPage.title;

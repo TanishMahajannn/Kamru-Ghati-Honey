@@ -11,7 +11,7 @@ export const isWhatsAppConfigured = /^[1-9]\d{9,14}$/.test(digits);
 export const BUSINESS = {
     name: "Kamru Ghati Honey",
     established: 2020,
-    city: "Mandi",
+    city: "Choti Kashi, Mandi",
     state: "Himachal Pradesh",
     country: "India",
     email: process.env.REACT_APP_BUSINESS_EMAIL || "",
