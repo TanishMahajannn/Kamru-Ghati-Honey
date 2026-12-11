@@ -13,12 +13,14 @@ function collectShapeKeys(obj, prefix = "") {
 }
 
 describe("products catalogue", () => {
-    it("has unique slugs and valid sizes for every product", () => {
+    it("has 6 active products with unique slugs and valid sizes", () => {
+        expect(PRODUCTS.filter((p) => p.active)).toHaveLength(6);
         const slugs = PRODUCTS.map((p) => p.slug);
         expect(new Set(slugs).size).toBe(slugs.length);
         for (const product of PRODUCTS) {
             expect(product.name.en).toBeTruthy();
             expect(product.name.hi).toBeTruthy();
+            expect(product.image).toBeTruthy();
             expect(product.sizes.length).toBeGreaterThan(0);
             for (const size of product.sizes) {
                 expect(size.grams).toBeGreaterThan(0);
@@ -27,8 +29,10 @@ describe("products catalogue", () => {
         }
     });
 
-    it("resolves active products by slug and returns null for unknown slugs", () => {
-        expect(getProductBySlug("multi-flora")?.id).toBe("multi-flora");
+    it("resolves all 6 varieties by slug and returns null for unknown slugs", () => {
+        for (const slug of ["multi-flora", "lahul-spiti", "jamun", "chichri-flora", "tulsi-flora", "cream-honey"]) {
+            expect(getProductBySlug(slug)?.slug).toBe(slug);
+        }
         expect(getProductBySlug("non-existent-honey")).toBeNull();
     });
 });

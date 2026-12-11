@@ -62,7 +62,7 @@ export default function Products() {
                     <p className="text-sm text-clay">{t.productsPage.emptyBody}</p>
                 </div>
             ) : (
-                <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-testid="products-grid">
+                <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-testid="products-grid">
                     {visible.map((p, i) => (
                         <Reveal key={p.id} delay={i * 0.06} className="h-full">
                             <ProductCard product={p} />

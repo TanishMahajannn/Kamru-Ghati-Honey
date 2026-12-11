@@ -1,10 +1,16 @@
+import multiFloraImg from "../assets/products/multi-flora.jpg";
+import lahaulSpitiImg from "../assets/products/lahaul-spiti.jpg";
+import jamunFloraImg from "../assets/products/jamun-flora.jpg";
+import chichriFloraImg from "../assets/products/chichri-flora.jpg";
+import tulsiFloraImg from "../assets/products/tulsi-flora.jpg";
+import creamHoneyImg from "../assets/products/cream-honey.jpg";
+
 // Product catalogue — single source of truth for version 1.
 // The owner/developer edits this file and redeploys to update the catalogue
 // (Option A in the project spec). Prices are integer paise; null means
 // "not confirmed — price on enquiry". available: null means the business has
 // not confirmed stock yet, so the UI asks the customer to confirm on WhatsApp
 // instead of claiming the product is in stock.
-// Images are curated placeholders until real product photographs are supplied.
 
 /**
  * @typedef {Object} ProductSize
@@ -39,17 +45,17 @@ export const PRODUCTS = [
         slug: "multi-flora",
         name: { en: "Multi Flora", hi: "मल्टी फ्लोरा" },
         shortDescription: {
-            en: "Our signature wildflower honey — a layered, everyday table honey from the Kamru Ghati collection.",
-            hi: "हमारा प्रमुख बहु-पुष्प शहद — कामरू घाटी संग्रह की रोज़मर्रा की पसंद।",
+            en: "Our signature wildflower honey (Kadi Patta, Shisham, Kuzza, Bushuti) — a layered, everyday table honey.",
+            hi: "कड़ी पत्ता, शीशम, कुज़्ज़ा और बुशूती के पुष्पों से बना हमारा प्रमुख बहु-पुष्प शहद।",
         },
         description: {
-            en: "Multi Flora is the flagship variety of the Kamru Ghati Honey collection, drawn from mixed floral bloom. Full tasting notes and sourcing details will be published here once confirmed by the family. Available for both retail jars and wholesale supply — please enquire for current pricing and availability.",
-            hi: "मल्टी फ्लोरा कामरू घाटी हनी संग्रह की प्रमुख किस्म है, जो मिश्रित पुष्पों से बनती है। विस्तृत स्वाद-विवरण और स्रोत की जानकारी परिवार की पुष्टि के बाद यहाँ जोड़ी जाएगी। खुदरा और थोक दोनों के लिए उपलब्ध — वर्तमान मूल्य और उपलब्धता के लिए पूछताछ करें।",
+            en: "Multi Flora Honey is the flagship variety of the Kamru Ghati Honey collection, drawn from mixed Himalayan blooms including Kadi Patta, Shisham, Kuzza and Bushuti. Available for both retail jars and wholesale supply — please enquire on WhatsApp for current pricing and availability.",
+            hi: "मल्टी फ्लोरा कामरू घाटी हनी संग्रह की प्रमुख किस्म है, जो कड़ी पत्ता, शीशम, कुज़्ज़ा और बुशूती सहित मिश्रित हिमालयी पुष्पों से बनती है। खुदरा और थोक दोनों के लिए उपलब्ध — वर्तमान मूल्य और उपलब्धता के लिए व्हाट्सऐप पर पूछताछ करें।",
         },
-        image: "https://images.unsplash.com/photo-1555175322-be2f60a0eedd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2OTV8MHwxfHNlYXJjaHwzfHxsdXh1cnklMjBob25leSUyMGphciUyMGFlc3RoZXRpYyUyMGdvbGRlbiUyMGhvbmV5JTIwc3R1ZGlvJTIwcGhvdG9ncmFwaHl8ZW58MHx8fHllbGxvd3wxNzkzMjA0ODY5fDA&ixlib=rb-4.1.0&q=85",
+        image: multiFloraImg,
         imageAlt: {
-            en: "Placeholder photograph of a golden jar of Multi Flora honey",
-            hi: "मल्टी फ्लोरा शहद के सुनहरे जार की प्लेसहोल्डर तस्वीर",
+            en: "Kamru Ghati Multi Flora Honey jars in 250 g and 500 g sizes",
+            hi: "250 ग्राम और 500 ग्राम जार में कामरू घाटी मल्टी फ्लोरा शहद",
         },
         sizes: STANDARD_SIZES.map((s) => ({ ...s })),
         active: true,
@@ -58,40 +64,19 @@ export const PRODUCTS = [
     {
         id: "lahul-spiti",
         slug: "lahul-spiti",
-        name: { en: "Lahul Spiti", hi: "लाहौल स्पीति" },
+        name: { en: "Herbs of Lahaul & Spiti", hi: "लाहौल और स्पीति की जड़ी-बूटियाँ" },
         shortDescription: {
-            en: "A distinctive high-altitude variety from the collection, named for the Lahaul–Spiti region.",
-            hi: "लाहौल-स्पीति क्षेत्र के नाम पर संग्रह की एक विशेष उच्च-हिमालयी किस्म।",
+            en: "A distinctive high-altitude herbal variety from the Lahaul & Spiti ranges.",
+            hi: "लाहौल-स्पीति की ऊँची पहाड़ियों के नाम पर संग्रह की एक विशेष हर्बल किस्म।",
         },
         description: {
-            en: "Lahul Spiti is a distinctive variety in the Kamru Ghati Honey collection. Precise sourcing records are being documented by the family and will be published here before any origin claims are made. Enquire on WhatsApp for current sizes, pricing and availability.",
-            hi: "लाहौल स्पीति कामरू घाटी हनी संग्रह की एक विशिष्ट किस्म है। स्रोत के सटीक अभिलेख परिवार द्वारा तैयार किए जा रहे हैं और किसी भी दावे से पहले यहाँ प्रकाशित होंगे। मूल्य और उपलब्धता के लिए व्हाट्सऐप पर पूछताछ करें।",
+            en: "Herbs of Lahaul & Spiti Honey is a distinctive high-altitude variety in the Kamru Ghati Honey collection, procured from the ranges of Himachal Pradesh. Enquire on WhatsApp for current sizes, pricing and availability.",
+            hi: "हर्ब्स ऑफ़ लाहौल एंड स्पीति कामरू घाटी हनी संग्रह की एक विशिष्ट उच्च-हिमालयी किस्म है, जो हिमाचल प्रदेश की पहाड़ियों से प्राप्त की जाती है। आकार, मूल्य और उपलब्धता के लिए व्हाट्सऐप पर पूछताछ करें।",
         },
-        image: "https://images.unsplash.com/photo-1562597249-aef6464689a0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w8NjAzMjV8MHwxfHNlYXJjaHwxfHxoaW1hbGF5YW4lMjBtb3VudGFpbnMlMjBuYXR1cmUlMjBmbG9yYWwlMjB3aWxkJTIwbGFuZHNjYXBlJTIwYmxvb218ZW58MHx8fHwxNzkzMjA0ODc2fDA&ixlib=rb-4.1.0&q=85",
+        image: lahaulSpitiImg,
         imageAlt: {
-            en: "Placeholder photograph of a Himalayan valley landscape for Lahul Spiti honey",
-            hi: "लाहौल स्पीति शहद हेतु हिमालयी घाटी की प्लेसहोल्डर तस्वीर",
-        },
-        sizes: STANDARD_SIZES.map((s) => ({ ...s })),
-        active: true,
-        wholesaleOpen: true,
-    },
-    {
-        id: "ajwain",
-        slug: "ajwain",
-        name: { en: "Ajwain", hi: "अजवाइन" },
-        shortDescription: {
-            en: "A bold, herbaceous single-crop honey from ajwain (carom) bloom.",
-            hi: "अजवाइन के पुष्प से बना तीखा, भरपूर एकल-फसल शहद।",
-        },
-        description: {
-            en: "Ajwain honey comes from the bloom of the ajwain (carom) crop and is known for its pronounced herbal character. Detailed sourcing and tasting notes will be added once confirmed by the family. Enquire for sizes, pricing and availability.",
-            hi: "अजवाइन शहद अजवाइन फसल के पुष्पों से बनता है और इसकी पहचान इसकी तीखी हर्बल खुशबू है। विस्तृत जानकारी परिवार की पुष्टि के बाद जोड़ी जाएगी। आकार, मूल्य और उपलब्धता के लिए पूछताछ करें।",
-        },
-        image: "https://images.unsplash.com/photo-1528697070265-780e0cda625f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2OTV8MHwxfHNlYXJjaHwyfHxsdXh1cnklMjBob25leSUyMGphciUyMGFlc3RoZXRpYyUyMGdvbGRlbiUyMGhvbmV5JTIwc3R1ZGlvJTIwcGhvdG9ncmFwaHl8ZW58MHx8fHllbGxvd3wxNzkzMjA0ODY5fDA&ixlib=rb-4.1.0&q=85",
-        imageAlt: {
-            en: "Placeholder photograph of a jar of Ajwain honey",
-            hi: "अजवाइन शहद के जार की प्लेसहोल्डर तस्वीर",
+            en: "Kamru Ghati Herbs of Lahaul & Spiti Honey jars in 250 g and 500 g sizes",
+            hi: "250 ग्राम और 500 ग्राम जार में कामरू घाटी लाहौल और स्पीति हर्ब्स शहद",
         },
         sizes: STANDARD_SIZES.map((s) => ({ ...s })),
         active: true,
@@ -100,19 +85,82 @@ export const PRODUCTS = [
     {
         id: "jamun",
         slug: "jamun",
-        name: { en: "Jamun", hi: "जामुन" },
+        name: { en: "Jamun Flora", hi: "जामुन फ्लोरा" },
         shortDescription: {
             en: "A deep-toned honey from jamun (Indian blackberry) bloom, rich and dark.",
             hi: "जामुन के पुष्पों से बना गहरे रंग का समृद्ध शहद।",
         },
         description: {
-            en: "Jamun honey is gathered from the bloom of the jamun (Indian blackberry) tree and pours a deeper, darker tone. Full sourcing notes will be published after owner confirmation. Enquire for sizes, pricing and availability.",
-            hi: "जामुन शहद जामुन के पेड़ के पुष्पों से प्राप्त होता है और इसका रंग गहरा होता है। स्रोत की पूरी जानकारी पुष्टि के बाद प्रकाशित होगी। आकार, मूल्य और उपलब्धता के लिए पूछताछ करें।",
+            en: "Jamun Flora Honey is gathered from the bloom of the jamun (Indian blackberry) tree and pours a deeper, darker tone. Available for retail jars and wholesale supply — enquire on WhatsApp for current sizes, pricing and availability.",
+            hi: "जामुन फ्लोरा शहद जामुन के पेड़ के पुष्पों से प्राप्त होता है और इसका रंग गहरा होता है। खुदरा और थोक दोनों के लिए उपलब्ध — आकार, मूल्य और उपलब्धता के लिए व्हाट्सऐप पर पूछताछ करें।",
         },
-        image: "https://images.unsplash.com/photo-1773957949199-bc3aa74850ea?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njd8MHwxfHNlYXJjaHwzfHxyYXclMjBob25leSUyMGphciUyMHdvb2RlbiUyMGRpcHBlciUyMGdvbGRlbiUyMGxpcXVpZCUyMHN0dWRpb3xlbnwwfHx8fDE3OTMyMDQ4NzZ8MA&ixlib=rb-4.1.0&q=85",
+        image: jamunFloraImg,
         imageAlt: {
-            en: "Placeholder photograph of dark Jamun honey with a wooden dipper",
-            hi: "लकड़ी के डिपर के साथ गहरे जामुन शहद की प्लेसहोल्डर तस्वीर",
+            en: "Kamru Ghati Jamun Flora Honey jars in 250 g and 500 g sizes",
+            hi: "250 ग्राम और 500 ग्राम जार में कामरू घाटी जामुन फ्लोरा शहद",
+        },
+        sizes: STANDARD_SIZES.map((s) => ({ ...s })),
+        active: true,
+        wholesaleOpen: true,
+    },
+    {
+        id: "chichri-flora",
+        slug: "chichri-flora",
+        name: { en: "Chichri Flora", hi: "चिचड़ी फ्लोरा" },
+        shortDescription: {
+            en: "A distinctive floral honey gathered from seasonal Chichri blooms in the Himachal ranges.",
+            hi: "हिमाचल की पहाड़ियों में खिलने वाले मौसमी चिचड़ी पुष्पों से प्राप्त विशिष्ट शहद।",
+        },
+        description: {
+            en: "Chichri Flora Honey is gathered from seasonal Chichri flower blooms in the ranges of Himachal Pradesh. Available in retail jars and wholesale supply — enquire on WhatsApp for current sizes, pricing and availability.",
+            hi: "चिचड़ी फ्लोरा शहद हिमाचल प्रदेश की पहाड़ियों में खिलने वाले मौसमी चिचड़ी पुष्पों से एकत्र किया जाता है। खुदरा और थोक दोनों के लिए उपलब्ध — आकार, मूल्य और उपलब्धता के लिए व्हाट्सऐप पर पूछताछ करें।",
+        },
+        image: chichriFloraImg,
+        imageAlt: {
+            en: "Kamru Ghati Chichri Flora Honey jars in 250 g and 500 g sizes",
+            hi: "250 ग्राम और 500 ग्राम जार में कामरू घाटी चिचड़ी फ्लोरा शहद",
+        },
+        sizes: STANDARD_SIZES.map((s) => ({ ...s })),
+        active: true,
+        wholesaleOpen: true,
+    },
+    {
+        id: "tulsi-flora",
+        slug: "tulsi-flora",
+        name: { en: "Tulsi Flora", hi: "तुलसी फ्लोरा" },
+        shortDescription: {
+            en: "An aromatic single-flora honey drawn from tulsi (holy basil) blossoms.",
+            hi: "तुलसी के पुष्पों से प्राप्त सुगंधित एकल-पुष्प शहद।",
+        },
+        description: {
+            en: "Tulsi Flora Honey captures the gentle herbal aroma of tulsi blossoms, procured from the ranges of Himachal Pradesh. Available in retail jars and wholesale supply — enquire on WhatsApp for current sizes, pricing and availability.",
+            hi: "तुलसी फ्लोरा शहद हिमाचल प्रदेश की पहाड़ियों में तुलसी के पुष्पों की सौम्य हर्बल सुगंध को समेटे हुए है। खुदरा और थोक दोनों के लिए उपलब्ध — आकार, मूल्य और उपलब्धता के लिए व्हाट्सऐप पर पूछताछ करें।",
+        },
+        image: tulsiFloraImg,
+        imageAlt: {
+            en: "Kamru Ghati Tulsi Flora Honey jars in 250 g and 500 g sizes",
+            hi: "250 ग्राम और 500 ग्राम जार में कामरू घाटी तुलसी फ्लोरा शहद",
+        },
+        sizes: STANDARD_SIZES.map((s) => ({ ...s })),
+        active: true,
+        wholesaleOpen: true,
+    },
+    {
+        id: "cream-honey",
+        slug: "cream-honey",
+        name: { en: "Cream Honey", hi: "क्रीम हनी" },
+        shortDescription: {
+            en: "Smooth, finely crystallized honey with a rich, velvety, spreadable texture.",
+            hi: "मखमली, आसानी से फैलने वाली बनावट वाला चिकना और गाढ़ा क्रीमी शहद।",
+        },
+        description: {
+            en: "Cream Honey is a naturally creamed honey with a smooth, spreadable texture that pairs cleanly with warm toast, rotis and everyday beverages without dripping. Enquire on WhatsApp for current sizes, pricing and availability.",
+            hi: "क्रीम हनी चिकनी और मखमली बनावट वाला प्राकृतिक शहद है जो बिना टपके ब्रेड, रोटी या रोज़मर्रा के पेय के साथ आसानी से परोसा जा सकता है। आकार, मूल्य और उपलब्धता के लिए व्हाट्सऐप पर पूछताछ करें।",
+        },
+        image: creamHoneyImg,
+        imageAlt: {
+            en: "Kamru Ghati Cream Honey jars in 250 g and 500 g sizes",
+            hi: "250 ग्राम और 500 ग्राम जार में कामरू घाटी क्रीम हनी",
         },
         sizes: STANDARD_SIZES.map((s) => ({ ...s })),
         active: true,
@@ -123,8 +171,3 @@ export const PRODUCTS = [
 export function getProductBySlug(slug) {
     return PRODUCTS.find((p) => p.slug === slug && p.active) || null;
 }
-
-export const PLACEHOLDER_NOTE = {
-    en: "Photographs are curated placeholders until the family's own product photography is ready.",
-    hi: "परिवार की अपनी उत्पाद तस्वीरें तैयार होने तक तस्वीरें प्लेसहोल्डर हैं।",
-};

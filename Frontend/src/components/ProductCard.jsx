@@ -24,16 +24,18 @@ export function ProductCard({ product, featured = false }) {
                 featured ? "lg:col-span-2 lg:flex-row" : ""
             }`}
         >
-            <div className={`relative overflow-hidden ${featured ? "lg:w-1/2" : ""} aspect-[4/3]`}>
+            <div className={`relative overflow-hidden ${featured ? "lg:w-1/2" : ""} aspect-[16/10]`}>
                 <img
                     src={product.image}
                     alt={product.imageAlt[locale]}
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                 />
-                <span className="absolute left-4 top-4 rounded-full bg-cream/90 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-forest backdrop-blur">
-                    {t.common.placeholderPhoto}
-                </span>
+                {product.isPlaceholder && (
+                    <span className="absolute left-4 top-4 rounded-full bg-cream/90 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-forest backdrop-blur">
+                        {t.common.placeholderPhoto}
+                    </span>
+                )}
             </div>
             <div className={`flex flex-1 flex-col gap-3 p-6 sm:p-7 ${featured ? "lg:justify-center" : ""}`}>
                 <div className="flex items-start justify-between gap-3">

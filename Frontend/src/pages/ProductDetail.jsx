@@ -80,12 +80,14 @@ export default function ProductDetail() {
                         <img
                             src={product.image}
                             alt={product.imageAlt[locale]}
-                            className="aspect-[4/3.4] w-full object-cover"
+                            className="aspect-[16/10] w-full object-cover"
                             data-testid="product-image"
                         />
-                        <span className="absolute left-4 top-4 rounded-full bg-cream/90 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-forest backdrop-blur">
-                            {t.common.placeholderPhoto}
-                        </span>
+                        {product.isPlaceholder && (
+                            <span className="absolute left-4 top-4 rounded-full bg-cream/90 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-forest backdrop-blur">
+                                {t.common.placeholderPhoto}
+                            </span>
+                        )}
                     </div>
                 </Reveal>
 

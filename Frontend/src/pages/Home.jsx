@@ -8,7 +8,7 @@ import {
     AccordionItem,
     AccordionTrigger,
 } from "../components/ui/accordion";
-import { PRODUCTS, PLACEHOLDER_NOTE } from "../data/products";
+import { PRODUCTS } from "../data/products";
 import { localePath, useLocale } from "../i18n/LocaleContext";
 import { Marquee } from "../components/Marquee";
 import { MaskedLine, Reveal } from "../components/Reveal";
@@ -150,18 +150,13 @@ export default function Home() {
                     </Link>
                 </Reveal>
 
-                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     {PRODUCTS.filter((p) => p.active).map((p, i) => (
                         <Reveal key={p.id} delay={i * 0.08} className="h-full">
                             <ProductCard product={p} />
                         </Reveal>
                     ))}
                 </div>
-                <Reveal delay={0.2}>
-                    <p className="mt-6 text-xs italic text-clay" data-testid="placeholder-photo-note">
-                        {PLACEHOLDER_NOTE[locale]}
-                    </p>
-                </Reveal>
             </section>
 
             <section className="bg-cream-dark py-20 md:py-28" data-testid="story-preview-section">
