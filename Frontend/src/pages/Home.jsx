@@ -15,11 +15,8 @@ import { MaskedLine, Reveal } from "../components/Reveal";
 import { ProductCard } from "../components/ProductCard";
 import { WhatsAppButton } from "../components/WhatsAppButton";
 import { genericMessage } from "../lib/whatsapp";
-
-const HERO_IMG =
-    "https://images.unsplash.com/photo-1671548185843-3f50c6c1060b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njd8MHwxfHNlYXJjaHwxfHxyYXclMjBob25leSUyMGphciUyMHdvb2RlbiUyMGRpcHBlciUyMGdvbGRlbiUyMGxpcXVpZCUyMHN0dWRpb3xlbnwwfHx8fDE3OTMyMDQ4NzZ8MA&ixlib=rb-4.1.0&q=85";
-const HIMALAYA_IMG =
-    "https://images.unsplash.com/photo-1723871493526-79bfa8d9402e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHwyfHxoaW1hbGF5YW4lMjBtb3VudGFpbnMlMjBuYXR1cmUlMjBmbG9yYWwlMjB3aWxkJTIwbGFuZHNjYXBlJTIwYmxvb218ZW58MHx8fHwxNzkzMjA0ODc2fDA&ixlib=rb-4.1.0&q=85";
+import heroAll6Img from "../assets/hero-all-6.jpg";
+import mandiStoryImg from "../assets/mandi-story.jpg";
 
 function Hero() {
     const { locale, t } = useLocale();
@@ -98,8 +95,12 @@ function Hero() {
                 >
                     <div className="float-slow relative overflow-hidden rounded-[2.5rem] rounded-tr-[8rem] border border-line shadow-[0_30px_80px_rgba(87,58,43,0.25)]">
                         <img
-                            src={HERO_IMG}
-                            alt="Placeholder photograph of golden honey with a wooden dipper"
+                            src={heroAll6Img}
+                            alt={
+                                locale === "hi"
+                                    ? "लकड़ी की शेल्फ पर कामरू घाटी हनी की सभी छह किस्मों के 1 किग्रा जार"
+                                    : "All six Kamru Ghati Honey varieties in 1 kg jars lined up on a wooden shelf"
+                            }
                             className="aspect-[4/5] w-full object-cover"
                             data-testid="hero-image"
                         />
@@ -164,8 +165,12 @@ export default function Home() {
                     <Reveal className="relative order-2 lg:order-1">
                         <div className="overflow-hidden rounded-[2.5rem] rounded-bl-[7rem] border border-line shadow-[0_25px_60px_rgba(87,58,43,0.18)]">
                             <img
-                                src={HIMALAYA_IMG}
-                                alt="Placeholder photograph of a Himalayan mountain valley near Mandi"
+                                src={mandiStoryImg}
+                                alt={
+                                    locale === "hi"
+                                        ? "छोटी काशी, मंडी (हिमाचल प्रदेश) का घंटाघर और आसपास की पहाड़ियाँ"
+                                        : "Victoria Clock Tower and hills in Choti Kashi, Mandi, Himachal Pradesh"
+                                }
                                 loading="lazy"
                                 className="aspect-[5/4] w-full object-cover"
                                 data-testid="story-image"
