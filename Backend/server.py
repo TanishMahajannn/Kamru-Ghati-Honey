@@ -1,3 +1,5 @@
+from contextlib import asynccontextmanager
+import inspect
 from fastapi import FastAPI, APIRouter
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
@@ -17,7 +19,19 @@ if mongo_url and db_name:
     client = AsyncIOMotorClient(mongo_url)
     db = client[db_name]
 
-app = FastAPI(title="Kamru Ghati Honey API")
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    yield
+    if client is not None:
+        client.close()
+
+
+app_kwargs = {"title": "Kamru Ghati Honey API", "lifespan": lifespan}
+# FastAPI 0.165 native OTel log hook mismatches opentelemetry-api 1.46+.
+if "telemetry" in inspect.signature(FastAPI.__init__).parameters:
+    app_kwargs["telemetry"] = {"logs": False}
+
+app = FastAPI(**app_kwargs)
 api_router = APIRouter(prefix="/api")
 
 
@@ -46,9 +60,3 @@ logging.basicConfig(
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
 logger = logging.getLogger(__name__)
-
-
-@app.on_event("shutdown")
-async def shutdown_db_client():
-    if client is not None:
-        client.close()

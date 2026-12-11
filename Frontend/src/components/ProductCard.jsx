@@ -1,10 +1,20 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { localePath, useLocale } from "../i18n/LocaleContext";
+import { formatPricePaise } from "../lib/format";
 
 export function ProductCard({ product, featured = false }) {
     const { locale, t } = useLocale();
-    const priceKnown = product.sizes.some((s) => s.pricePaise !== null);
+    const validPrices = product.sizes
+        .map((s) => s.pricePaise)
+        .filter((p) => typeof p === "number" && Number.isFinite(p) && p > 0);
+    const priceKnown = validPrices.length > 0;
+    const minPriceFormatted = priceKnown ? formatPricePaise(Math.min(...validPrices), locale) : null;
+    const priceLabel = priceKnown
+        ? new Set(validPrices).size > 1
+            ? `${t.common.priceFrom} ${minPriceFormatted}`
+            : minPriceFormatted
+        : t.common.priceOnEnquiry;
 
     return (
         <Link
@@ -48,7 +58,7 @@ export function ProductCard({ product, featured = false }) {
                         data-testid={`product-card-price-${product.slug}`}
                         className={`ml-auto text-xs font-semibold ${priceKnown ? "text-forest" : "text-gold"}`}
                     >
-                        {priceKnown ? "" : t.common.priceOnEnquiry}
+                        {priceLabel}
                     </span>
                 </div>
             </div>

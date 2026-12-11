@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, Minus, Plus } from "lucide-react";
 import { getProductBySlug, PRODUCTS } from "../data/products";
@@ -14,11 +14,18 @@ export default function ProductDetail() {
     const { locale, t } = useLocale();
     const product = getProductBySlug(slug);
 
-    const [sizeIdx, setSizeIdx] = useState(1);
+    const [sizeIdx, setSizeIdx] = useState(() => (product && product.sizes.length > 1 ? 1 : 0));
     const [qty, setQty] = useState(1);
     const [question, setQuestion] = useState("");
 
-    const size = product ? product.sizes[sizeIdx] : null;
+    useEffect(() => {
+        setSizeIdx(product && product.sizes.length > 1 ? 1 : 0);
+        setQty(1);
+        setQuestion("");
+    }, [slug, product]);
+
+    const safeIdx = product ? Math.min(sizeIdx, Math.max(0, product.sizes.length - 1)) : 0;
+    const size = product ? product.sizes[safeIdx] : null;
 
     const message = useMemo(() => {
         if (!product || !size) return "";
@@ -48,7 +55,13 @@ export default function ProductDetail() {
     }
 
     const price = formatPricePaise(size.pricePaise, locale);
-    const related = PRODUCTS.filter((p) => p.slug !== product.slug).slice(0, 3);
+    const availabilityLabel =
+        size.available === true
+            ? t.detail.inStock
+            : size.available === false
+              ? t.detail.outOfStock
+              : t.detail.availabilityUnknown;
+    const related = PRODUCTS.filter((p) => p.active && p.slug !== product.slug).slice(0, 3);
 
     return (
         <div className="container-x py-12 md:py-16" data-testid="product-detail-page">
@@ -93,11 +106,11 @@ export default function ProductDetail() {
                                     key={s.grams}
                                     type="button"
                                     role="radio"
-                                    aria-checked={i === sizeIdx}
+                                    aria-checked={i === safeIdx}
                                     onClick={() => setSizeIdx(i)}
                                     data-testid={`size-selector-${s.label.replace(/\s/g, "")}`}
                                     className={`rounded-full border-2 px-5 py-2.5 text-sm font-semibold transition-all duration-300 ${
-                                        i === sizeIdx
+                                        i === safeIdx
                                             ? "border-gold bg-gold text-white shadow-[0_8px_20px_rgba(217,142,4,0.35)]"
                                             : "border-line bg-white text-earth hover:border-gold/60"
                                     }`}
@@ -146,7 +159,7 @@ export default function ProductDetail() {
                     </div>
 
                     <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-forest-light px-4 py-1.5 text-xs font-semibold text-forest" data-testid="availability-status">
-                        {t.detail.availabilityUnknown}
+                        {availabilityLabel}
                     </p>
 
                     <div className="mt-7">

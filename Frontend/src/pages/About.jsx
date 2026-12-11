@@ -5,7 +5,7 @@ const BEEKEEPING_IMG =
     "https://images.unsplash.com/photo-1775239555862-8780dc4aad33?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHwzfHxoaW1hbGF5YW4lMjBtb3VudGFpbnMlMjBuYXR1cmUlMjBmbG9yYWwlMjB3aWxkJTIwbGFuZHNjYXBlJTIwYmxvb218ZW58MHx8fHwxNzkzMjA0ODc2fDA&ixlib=rb-4.1.0&q=85";
 
 export default function About() {
-    const { locale, t } = useLocale();
+    const { t } = useLocale();
 
     return (
         <div className="container-x py-14 md:py-20" data-testid="about-page">

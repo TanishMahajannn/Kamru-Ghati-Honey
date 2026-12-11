@@ -6,6 +6,13 @@ import { Reveal } from "../components/Reveal";
 
 // Optional contact channels render only when configured — never show broken
 // links, empty cards or invented details.
+function formatWhatsAppDisplay(digits) {
+    if (/^91\d{10}$/.test(digits)) {
+        return `+91 ${digits.slice(2, 7)} ${digits.slice(7)}`;
+    }
+    return `+${digits}`;
+}
+
 export default function Contact() {
     const { t } = useLocale();
     const waUrl = isWhatsAppConfigured ? buildWaUrl(WHATSAPP_NUMBER, genericMessage()) : null;
@@ -14,7 +21,7 @@ export default function Contact() {
         waUrl && {
             icon: MessageCircle,
             label: t.contact.whatsapp,
-            value: "+91 ••••• •••••",
+            value: formatWhatsAppDisplay(WHATSAPP_NUMBER),
             href: waUrl,
             testid: "contact-whatsapp",
             external: true,

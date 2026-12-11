@@ -6,11 +6,12 @@ import { Reveal } from "../components/Reveal";
 import { PackageSearch } from "lucide-react";
 
 export default function Products() {
-    const { t } = useLocale();
+    const { locale, t } = useLocale();
     const [filter, setFilter] = useState("all");
 
-    const varieties = PRODUCTS.map((p) => ({ slug: p.slug, name: p.name }));
-    const visible = filter === "all" ? PRODUCTS : PRODUCTS.filter((p) => p.slug === filter);
+    const activeProducts = PRODUCTS.filter((p) => p.active);
+    const varieties = activeProducts.map((p) => ({ slug: p.slug, name: p.name }));
+    const visible = filter === "all" ? activeProducts : activeProducts.filter((p) => p.slug === filter);
 
     return (
         <div className="container-x py-14 md:py-20" data-testid="products-page">
@@ -49,7 +50,7 @@ export default function Products() {
                                 : "border-line bg-white text-earth hover:border-gold hover:text-gold"
                         }`}
                     >
-                        {v.name.en}
+                        {v.name[locale]}
                     </button>
                 ))}
             </Reveal>

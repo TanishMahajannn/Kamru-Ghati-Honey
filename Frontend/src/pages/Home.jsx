@@ -151,7 +151,7 @@ export default function Home() {
                 </Reveal>
 
                 <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                    {PRODUCTS.map((p, i) => (
+                    {PRODUCTS.filter((p) => p.active).map((p, i) => (
                         <Reveal key={p.id} delay={i * 0.08} className="h-full">
                             <ProductCard product={p} />
                         </Reveal>

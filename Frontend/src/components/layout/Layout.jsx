@@ -5,6 +5,43 @@ import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 import { StickyWhatsAppFab } from "../StickyWhatsAppFab";
 import { LocaleProvider, isLocale, useLocale } from "../../i18n/LocaleContext";
+import { getProductBySlug } from "../../data/products";
+
+function DocumentTitle() {
+    const { pathname } = useLocation();
+    const { locale, t } = useLocale();
+
+    useEffect(() => {
+        const brand = locale === "hi" ? "कामरू घाटी हनी" : "Kamru Ghati Honey";
+        const rest = pathname.replace(/^\/(en|hi)/, "").replace(/\/+$/, "");
+
+        let pageTitle = "";
+        if (!rest) {
+            document.title =
+                locale === "hi"
+                    ? "कामरू घाटी हनी — हिमालयी शहद, मंडी (हि.प्र.) · स्थापना 2020"
+                    : "Kamru Ghati Honey — Himalayan Honey, Mandi (H.P.) · Est. 2020";
+            return;
+        }
+        if (rest === "/products") pageTitle = t.productsPage.title;
+        else if (rest.startsWith("/products/")) {
+            const product = getProductBySlug(rest.replace("/products/", ""));
+            pageTitle = product ? product.name[locale] : t.detail.notFoundTitle;
+        } else if (rest === "/about") pageTitle = t.nav.about;
+        else if (rest === "/wholesale") pageTitle = t.wholesale.overline;
+        else if (rest === "/contact") pageTitle = t.nav.contact;
+        else if (rest.startsWith("/policies/")) {
+            const key = rest.replace("/policies/", "");
+            pageTitle = t.policies.pages[key]?.title || t.notFound.title;
+        } else {
+            pageTitle = t.notFound.title;
+        }
+
+        document.title = `${pageTitle} — ${brand}`;
+    }, [pathname, locale, t]);
+
+    return null;
+}
 
 function ScrollToTop() {
     const { pathname } = useLocation();
@@ -26,6 +63,7 @@ function AnnouncementStrip() {
 function Shell() {
     return (
         <div className="flex min-h-screen flex-col">
+            <DocumentTitle />
             <ScrollToTop />
             <AnnouncementStrip />
             <Navbar />

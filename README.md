@@ -10,22 +10,22 @@ Himachal Pradesh, India.
   + Lenis for motion, lucide-react icons, zod validation.
 - FastAPI backend (`/api/health`) reserved for future server-handled features.
 - Version 1 intentionally keeps the catalogue in a typed data module
-  (`frontend/src/data/products.js`) — no database, per the spec's Option A.
+  (`Frontend/src/data/products.js`) — no database, per the spec's Option A.
 
 ## Run locally
 
 ```bash
-cd frontend && yarn install && yarn start   # http://localhost:3000
-cd backend  && pip install -r requirements.txt
+cd Frontend && yarn install && yarn start   # http://localhost:3000
+cd Backend  && pip install -r requirements.txt
 ```
 
 Frontend talks to the backend only via `REACT_APP_BACKEND_URL` (already set in
-`frontend/.env`).
+`Frontend/.env` or `Frontend/.env.local`).
 
 ## Quality checks
 
 ```bash
-cd frontend
+cd Frontend
 CI=true yarn test     # unit tests: WhatsApp URLs, pricing, quantity, validation
 yarn build            # production build
 ```
@@ -42,7 +42,7 @@ Restart the frontend after changing `.env`.
 
 ## Editing the catalogue
 
-All product data lives in `frontend/src/data/products.js`:
+All product data lives in `Frontend/src/data/products.js`:
 
 - Prices are integer **paise**; `null` renders "Price on enquiry". Never put a
   price the owner has not confirmed.
@@ -50,7 +50,7 @@ All product data lives in `frontend/src/data/products.js`:
   confirmed on enquiry rather than claiming stock.
 - Replace placeholder image URLs with the family's real product photography
   when supplied, and update `imageAlt` text.
-- Customer-facing strings live in `frontend/src/i18n/messages.js` (English +
+- Customer-facing strings live in `Frontend/src/i18n/messages.js` (English +
   Hindi). Add new varieties to both.
 
 ## Bilingual routing
